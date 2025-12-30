@@ -162,6 +162,6 @@ class DouyinLive:
 
 if __name__ == '__main__':
     common_util.load_env()
-    live_id = "81804234251"
+    live_id = "53600717060"
     live = DouyinLive(live_id, common_util.dy_live_auth)
     live.start_ws()

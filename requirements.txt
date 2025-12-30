@@ -9,3 +9,8 @@ PyExecJS
 requests
 argparse
 websockets
+beautifulsoup4
+lxml
+protobuf
+protobuf3-to-dict
+websocket-client

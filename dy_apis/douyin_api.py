@@ -155,8 +155,16 @@ class DouyinAPI:
         params.add_param("fp", auth.cookie['s_v_web_id'])
         resp = requests.get(f'{DouyinAPI.douyin_url}{api}', headers=headers.get(), cookies=auth.cookie,
                             params=params.get(), verify=False)
-        resp_json = json.loads(resp.text)
-        return resp_json
+        try:
+            resp_json = json.loads(resp.text)
+            return resp_json
+        except Exception as e:
+            print(f"Error decoding JSON: {e}")
+            print(f"URL: {resp.url}")
+            print(f"Status: {resp.status_code}")
+            print(f"Headers: {resp.headers}")
+            print(f"Response: '{resp.text}'")
+            raise
 
     @staticmethod
     def get_work_out_comment(auth, url: str, cursor: str = '0', **kwargs) -> dict:

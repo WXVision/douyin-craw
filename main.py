@@ -1,4 +1,6 @@
 # coding=utf-8
+import builtins
+builtins.long = int
 import json
 import os
 from loguru import logger

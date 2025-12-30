@@ -19,6 +19,11 @@ class DouyinAuth:
 
     def perepare_auth(self, cookieStr: str, web_protect_: str = "", keys_: str = ""):
         self.cookie = trans_cookies(cookieStr)
+        if "ttwid" not in self.cookie:
+            from utils.dy_util import generate_ttwid
+            tid = generate_ttwid()
+            if tid:
+                self.cookie["ttwid"] = tid
         self.cookie_str = cookieStr
         self.msToken = self.cookie["msToken"] if "msToken" in self.cookie else generate_msToken()
         self.cookie["msToken"] = self.msToken
