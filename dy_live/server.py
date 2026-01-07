@@ -161,7 +161,29 @@ class DouyinLive:
 
 
 if __name__ == '__main__':
-    common_util.load_env()
-    live_id = "53600717060"
-    live = DouyinLive(live_id, common_util.dy_live_auth)
+    import sys
+    
+    # 初始化并加载环境，验证爬虫 Cookie
+    common_util.init()
+    
+    # 验证直播 Cookie
+    print("\n正在验证直播 Cookie 有效性...")
+    live_auth = common_util.dy_live_auth
+    result = common_util.validate_cookie(live_auth, "直播监听")
+    
+    if not result["valid"]:
+        print("警告: 直播 Cookie 可能已失效，尝试继续运行，但可能会遇到连接问题。")
+
+    # 获取直播间 ID
+    if len(sys.argv) > 1:
+        live_id = sys.argv[1]
+        # 如果是完整的 URL，提取 ID
+        if 'live.douyin.com/' in live_id:
+            live_id = live_id.split('live.douyin.com/')[-1].split('?')[0]
+    else:
+        # 默认演示 ID
+        live_id = "438932934383"
+    
+    print(f"\n开始解析并监听直播间: {live_id}")
+    live = DouyinLive(live_id, live_auth)
     live.start_ws()
